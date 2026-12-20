@@ -1,0 +1,15 @@
+# tsubasa-tun 服务端配置模板（2026-12-20 优化版）
+# 放到 /etc/tsubasa/exit.toml，密码放 /etc/tsubasa/tun.env（TSUBASA_PASSWORD=...，chmod 600）
+mode     = "server"
+listen   = ":443-450"       # UDP 端口段：443 与 TCP 回退同号，444-450 做多路径择优
+tun-addr = "10.9.0.1/24"
+gateway  = true             # 转发 + NAT（停止时自动撤销）
+streams  = true             # TCP 在两端终止
+fec      = true             # 前向纠错
+obfs     = true             # 混淆（公网服务器必须开）
+obfs-prefix = "tls"         # 下行数据报以 TLS 记录头开头（与客户端 prefix="tls" 对应）
+tcp-listen = ":443"         # UDP 被限时的 TCP/TLS 443 回退（implies multi）
+tcp-cert = "/etc/tsubasa/tls/fullchain.pem"
+tcp-key  = "/etc/tsubasa/tls/key.pem"
+# max-rate = "100M"         # 可选：服务端端口带宽上限（控制下载方向 streams）
+# peers = "/etc/tsubasa/peers.toml"  # 多用户：每人独立密码与内网地址（推荐给朋友用时启用）
